@@ -1,7 +1,7 @@
 import { useRef, useState } from 'react'
 import { Link } from 'react-router-dom'
 import { useDispatch, useSelector } from 'react-redux'
-import { vaciarCarritoThunk } from '../../store/slices/carritoSlice'
+import { limpiarEstadoCarrito } from '../../store/slices/carritoSlice'
 import { crearPedido } from '../../services/pedidoService'
 import { RUTAS } from '../../routes/rutas'
 import { formatearFecha, formatearPrecio } from '../../utils/formato'
@@ -31,7 +31,7 @@ export default function Checkout() {
     try {
       const creado = await crearPedido(usuario?.id, items)
       setPedido(creado)
-      await dispatch(vaciarCarritoThunk(usuario?.id)).unwrap()
+      dispatch(limpiarEstadoCarrito())
     } catch (error) {
       setError(error.message || 'No pudimos confirmar el pedido.')
     } finally {
