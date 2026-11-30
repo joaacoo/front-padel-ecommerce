@@ -33,6 +33,18 @@ export default function ProductList() {
   const dispatch = useDispatch()
   const usuario = useSelector((state) => state.auth.usuario)
   const itemsCarrito = useSelector((state) => state.carrito.items)
+  const cargandoCarrito = useSelector((state) => state.carrito.cargando)
+  const errorCarrito = useSelector((state) => state.carrito.error)
+  const [intentoAgregar, setIntentoAgregar] = useState(false)
+
+  useEffect(() => {
+    if (intentoAgregar && !cargandoCarrito) {
+      if (errorCarrito) {
+        alert(errorCarrito)
+      }
+      setIntentoAgregar(false)
+    }
+  }, [intentoAgregar, cargandoCarrito, errorCarrito])
   const [searchParams, setSearchParams] = useSearchParams()
   const busqueda = searchParams.get('q') || ''
   const categoriaSeleccionada = searchParams.get('categoria') || 'Todas'
@@ -110,23 +122,20 @@ export default function ProductList() {
       })
   }, [productos, busqueda, categoriaSeleccionada, soloStock, orden])
 
-  const manejarAgregarAlCarrito = async (producto) => {
+  const manejarAgregarAlCarrito = (producto) => {
     if (!tieneStockDisponible(itemsCarrito, producto, 1)) {
       alert('No hay stock suficiente para agregar este producto.')
       return
     }
 
-    try {
-      await dispatch(
-        agregarItemThunk({
-          usuarioId: usuario?.id,
-          producto,
-          cantidad: 1
-        })
-      ).unwrap()
-    } catch (err) {
-      alert(err || 'No se pudo agregar el producto al carrito.')
-    }
+    setIntentoAgregar(true)
+    dispatch(
+      agregarItemThunk({
+        usuarioId: usuario?.id,
+        producto,
+        cantidad: 1
+      })
+    )
   }
 
   const limpiarFiltros = () => {

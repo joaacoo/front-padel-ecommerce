@@ -1,9 +1,7 @@
 import { useEffect, useState } from 'react'
-import { useNavigate } from 'react-router-dom'
 import { useDispatch, useSelector } from 'react-redux'
 import { logoutThunk } from '../store/slices/authSlice'
 import { usuarioService } from '../services/usuarioService'
-import { RUTAS } from '../routes/rutas'
 
 const SEXOS = { M: 'Masculino', F: 'Femenino', Otro: 'Otro' }
 const ROLES = { USER: 'Usuario', ADMIN: 'Administrador' }
@@ -12,7 +10,7 @@ const ROLES = { USER: 'Usuario', ADMIN: 'Administrador' }
 export default function Profile() {
   const dispatch = useDispatch()
   const usuario = useSelector((state) => state.auth.usuario)
-  const navigate = useNavigate()
+  const errorAuth = useSelector((state) => state.auth.error)
   const [datosExtra, setDatosExtra] = useState(null)
   const [error, setError] = useState('')
 
@@ -25,20 +23,20 @@ export default function Profile() {
     return () => { activo = false }
   }, [usuario?.id])
 
-  const manejarLogout = async () => {
-    await dispatch(logoutThunk())
-    navigate(RUTAS.LOGIN, { replace: true })
+  const manejarLogout = () => {
+    dispatch(logoutThunk())
   }
 
   if (!usuario) return null
 
   const perfil = { ...usuario, ...datosExtra }
+  const mensajeError = error || errorAuth
 
   return (
     <main className="auth-page">
       <section className="auth-card">
         <h1>Mi perfil</h1>
-        {error && <div className="form-alert" role="alert">{error}</div>}
+        {mensajeError && <div className="form-alert" role="alert">{mensajeError}</div>}
         <dl className="profile-list">
           <div><dt>Nombre</dt><dd>{[perfil.nombre, perfil.apellido].filter(Boolean).join(' ')}</dd></div>
           <div><dt>Nombre de usuario</dt><dd>{perfil.nombreUsuario || '—'}</dd></div>

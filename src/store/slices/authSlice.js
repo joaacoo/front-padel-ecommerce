@@ -2,16 +2,6 @@ import { createSlice, createAsyncThunk } from '@reduxjs/toolkit'
 import { usuarioService } from '../../services/usuarioService'
 import { limpiarEstadoCarrito } from './carritoSlice'
 
-function limpiarClavesAuthLocalStorage() {
-  try {
-    localStorage.removeItem('token')
-    localStorage.removeItem('padel_usuario')
-    localStorage.removeItem('rol')
-  } catch {
-    /* noop */
-  }
-}
-
 const initialState = {
   usuario: null,
   estaAutenticado: false,
@@ -26,7 +16,6 @@ export const loginThunk = createAsyncThunk(
   async (credenciales, { rejectWithValue }) => {
     try {
       const usuario = await usuarioService.login(credenciales)
-      limpiarClavesAuthLocalStorage()
       return usuario
     } catch (error) {
       if (error.estado === 401) return rejectWithValue('Email o contraseña incorrectos')
@@ -51,10 +40,8 @@ export const verificarSesionThunk = createAsyncThunk(
   async (_, { rejectWithValue }) => {
     try {
       const usuario = await usuarioService.me()
-      limpiarClavesAuthLocalStorage()
       return usuario
     } catch (error) {
-      limpiarClavesAuthLocalStorage()
       return rejectWithValue(error.message || 'Sesión no válida')
     }
   }
@@ -65,7 +52,6 @@ export const logoutThunk = createAsyncThunk(
   async (_, { dispatch, rejectWithValue }) => {
     try {
       await usuarioService.logout()
-      limpiarClavesAuthLocalStorage()
       dispatch(limpiarEstadoCarrito())
       return null
     } catch (error) {

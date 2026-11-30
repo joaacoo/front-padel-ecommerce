@@ -1,4 +1,5 @@
-import { Link, useNavigate } from 'react-router-dom'
+import { useEffect } from 'react'
+import { Link } from 'react-router-dom'
 import { useDispatch, useSelector } from 'react-redux'
 import { RUTAS } from '../../routes/rutas'
 import { logoutThunk } from '../../store/slices/authSlice'
@@ -9,15 +10,20 @@ export default function Navbar() {
   const dispatch = useDispatch()
   const usuario = useSelector((state) => state.auth.usuario)
   const estaAutenticado = useSelector((state) => state.auth.estaAutenticado)
+  const errorAuth = useSelector((state) => state.auth.error)
   const cantidadTotal = useSelector((state) =>
     state.carrito.items.reduce((total, item) => total + item.cantidad, 0)
   )
-  const navigate = useNavigate()
   const esAdmin = usuario?.rol === 'ADMIN'
 
-  const manejarLogout = async () => {
-    await dispatch(logoutThunk())
-    navigate(RUTAS.LOGIN, { replace: true })
+  useEffect(() => {
+    if (errorAuth) {
+      alert(errorAuth)
+    }
+  }, [errorAuth])
+
+  const manejarLogout = () => {
+    dispatch(logoutThunk())
   }
 
   return (

@@ -27,8 +27,7 @@ export const rutaProducto = (id) => `/producto/${id}`
 export const rutaEditarProducto = (id) => `/admin/productos/${id}/editar`
 
 /*
- * Mientras no exista la pantalla de Login (Persona 5), las rutas protegidas
- * dejan pasar a todos, así cada uno puede ver y probar su pantalla.
- * Cuando el Login guarde 'token' y 'rol' en localStorage, se cambia a true.
+ * Controla si las rutas privadas requieren sesión iniciada (verificada vía authSlice).
+ * En true, RutaProtegida redirige al login si el usuario no está autenticado.
  */
 export const PROTEGER_RUTAS = true

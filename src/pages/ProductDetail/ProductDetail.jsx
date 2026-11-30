@@ -19,6 +19,22 @@ export default function ProductDetail() {
   const dispatch = useDispatch()
   const usuario = useSelector((state) => state.auth.usuario)
   const itemsCarrito = useSelector((state) => state.carrito.items)
+  const cargandoCarrito = useSelector((state) => state.carrito.cargando)
+  const errorCarrito = useSelector((state) => state.carrito.error)
+  const [agregando, setAgregando] = useState(false)
+
+  useEffect(() => {
+    if (agregando && !cargandoCarrito && producto) {
+      if (errorCarrito) {
+        setMensaje(errorCarrito)
+      } else {
+        setMensaje(
+          `Agregaste ${cantidad} unidad(es) de ${producto.nombre} al carrito.`
+        )
+      }
+      setAgregando(false)
+    }
+  }, [agregando, cargandoCarrito, errorCarrito, producto, cantidad])
   const [producto, setProducto] = useState(null)
   const [cantidad, setCantidad] = useState(1)
   const [cargando, setCargando] = useState(true)
@@ -112,26 +128,20 @@ export default function ProductDetail() {
     )
   }
 
-  const agregarAlCarrito = async () => {
+  const agregarAlCarrito = () => {
     if (!tieneStockDisponible(itemsCarrito, producto, cantidad)) {
       setMensaje('No hay stock suficiente para agregar esa cantidad.')
       return
     }
 
-    try {
-      await dispatch(
-        agregarItemThunk({
-          usuarioId: usuario?.id,
-          producto,
-          cantidad
-        })
-      ).unwrap()
-      setMensaje(
-        `Agregaste ${cantidad} unidad(es) de ${producto.nombre} al carrito.`
-      )
-    } catch (err) {
-      setMensaje(err || 'No se pudo agregar el producto al carrito.')
-    }
+    setAgregando(true)
+    dispatch(
+      agregarItemThunk({
+        usuarioId: usuario?.id,
+        producto,
+        cantidad
+      })
+    )
   }
 
   return (

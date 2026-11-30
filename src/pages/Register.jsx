@@ -1,8 +1,8 @@
-import { useState } from 'react'
+import { useEffect, useState } from 'react'
 import { Link, useNavigate } from 'react-router-dom'
-import { useDispatch } from 'react-redux'
+import { useDispatch, useSelector } from 'react-redux'
 import FormField from '../components/FormField'
-import { registerThunk } from '../store/slices/authSlice'
+import { limpiarErrorAuth, registerThunk } from '../store/slices/authSlice'
 import { validarRegistro } from '../utils/validaciones'
 
 const INICIAL = {
@@ -13,39 +13,41 @@ const INICIAL = {
 export default function Register() {
   const dispatch = useDispatch()
   const navigate = useNavigate()
+  const { cargando, error } = useSelector((state) => state.auth)
   const [form, setForm] = useState(INICIAL)
   const [errores, setErrores] = useState({})
-  const [errorServidor, setErrorServidor] = useState('')
-  const [cargando, setCargando] = useState(false)
+  const [enviado, setEnviado] = useState(false)
+
+  useEffect(() => {
+    dispatch(limpiarErrorAuth())
+  }, [dispatch])
+
+  useEffect(() => {
+    if (enviado && !cargando && !error) {
+      navigate('/login', { replace: true, state: { registrado: true, email: form.email } })
+    }
+  }, [enviado, cargando, error, navigate, form.email])
 
   const handleChange = (e) => setForm({ ...form, [e.target.name]: e.target.value })
 
-  const handleSubmit = async (e) => {
+  const handleSubmit = (e) => {
     e.preventDefault()
-    setErrorServidor('')
     const erroresForm = validarRegistro(form)
     setErrores(erroresForm)
     if (Object.keys(erroresForm).length > 0) return
 
-    setCargando(true)
-    try {
-      // confirmarPassword es solo del front: no forma parte de RegistroUsuarioRequest
-      // eslint-disable-next-line no-unused-vars
-      const { confirmarPassword, ...datos } = form
-      await dispatch(registerThunk(datos)).unwrap()
-      navigate('/login', { replace: true, state: { registrado: true, email: datos.email } })
-    } catch (err) {
-      setErrorServidor(err || 'Error al registrar usuario')
-    } finally {
-      setCargando(false)
-    }
+    // confirmarPassword es solo del front: no forma parte de RegistroUsuarioRequest
+    // eslint-disable-next-line no-unused-vars
+    const { confirmarPassword, ...datos } = form
+    setEnviado(true)
+    dispatch(registerThunk(datos))
   }
 
   return (
     <main className="auth-page">
       <form className="auth-card" onSubmit={handleSubmit} noValidate>
         <h1>Crear cuenta</h1>
-        {errorServidor && <div className="form-alert" role="alert">{errorServidor}</div>}
+        {error && <div className="form-alert" role="alert">{error}</div>}
 
         <div className="form-row">
           <FormField label="Nombre" name="nombre" value={form.nombre} onChange={handleChange} error={errores.nombre} />
