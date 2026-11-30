@@ -19,6 +19,16 @@ export class ErrorApi extends Error {
   }
 }
 
+export const MENSAJES_POR_ESTADO = {
+  401: 'Tu sesión no es válida o expiró. Iniciá sesión nuevamente.',
+  403: 'No tenés los permisos necesarios para realizar esta acción.',
+}
+
+// Funcion que se ejecuta ante un 401 
+let alRecibir401 = null
+export function configurarAlRecibir401(funcion) {
+  alRecibir401 = funcion
+}
 /*
  * Hace un pedido y devuelve el JSON de la respuesta.
  *
@@ -51,8 +61,10 @@ export async function pedir({ mock, ruta, metodo = 'GET', cuerpo }) {
 }
 
 async function leerRespuesta(respuesta) {
-  if (!respuesta.ok) {
-    throw new ErrorApi(respuesta.status, await leerMensajeDeError(respuesta))
+    if (!respuesta.ok) {
+    if (respuesta.status === 401 && alRecibir401) alRecibir401()
+    const mensaje = MENSAJES_POR_ESTADO[respuesta.status] ?? (await leerMensajeDeError(respuesta))
+    throw new ErrorApi(respuesta.status, mensaje)
   }
   // 204 No Content: el backend no devuelve cuerpo (por ejemplo, al eliminar).
   if (respuesta.status === 204) return null

@@ -29,6 +29,7 @@ export const loginThunk = createAsyncThunk(
       limpiarClavesAuthLocalStorage()
       return usuario
     } catch (error) {
+      if (error.estado === 401) return rejectWithValue('Email o contraseña incorrectos')
       return rejectWithValue(error.message || 'Error al iniciar sesión')
     }
   }
@@ -79,6 +80,12 @@ const authSlice = createSlice({
   reducers: {
     limpiarErrorAuth: (state) => {
       state.error = null
+    },
+    sesionExpirada: (state) => {
+      state.usuario = null
+      state.estaAutenticado = false
+      state.sesionVerificada = true
+      state.sessionEpoch += 1
     },
   },
   extraReducers: (builder) => {
@@ -147,5 +154,5 @@ const authSlice = createSlice({
   },
 })
 
-export const { limpiarErrorAuth } = authSlice.actions
+export const { limpiarErrorAuth, sesionExpirada } = authSlice.actions
 export default authSlice.reducer

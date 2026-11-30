@@ -33,7 +33,7 @@ export default function Register() {
       // eslint-disable-next-line no-unused-vars
       const { confirmarPassword, ...datos } = form
       await dispatch(registerThunk(datos)).unwrap()
-      navigate('/login', { replace: true })
+      navigate('/login', { replace: true, state: { registrado: true, email: datos.email } })
     } catch (err) {
       setErrorServidor(err || 'Error al registrar usuario')
     } finally {

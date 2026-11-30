@@ -1,5 +1,5 @@
 import { useEffect, useState } from 'react'
-import { Link, useNavigate } from 'react-router-dom'
+import { Link, useLocation, useNavigate } from 'react-router-dom'
 import { useDispatch, useSelector } from 'react-redux'
 import FormField from '../components/FormField'
 import { limpiarErrorAuth, loginThunk } from '../store/slices/authSlice'
@@ -8,8 +8,10 @@ import { validarLogin } from '../utils/validaciones'
 export default function Login() {
   const dispatch = useDispatch()
   const navigate = useNavigate()
+  const location = useLocation()
+  const registrado = location.state?.registrado
   const { estaAutenticado, cargando, error } = useSelector((state) => state.auth)
-  const [form, setForm] = useState({ email: '', password: '' })
+  const [form, setForm] = useState({ email: location.state?.email || '', password: '' })
   const [errores, setErrores] = useState({})
 
   useEffect(() => {
@@ -37,6 +39,9 @@ export default function Login() {
     <main className="auth-page">
       <form className="auth-card" onSubmit={handleSubmit} noValidate>
         <h1>Iniciar sesión</h1>
+                {registrado && !error && (
+          <div className="form-alert" role="status">Cuenta creada correctamente. Iniciá sesión para continuar.</div>
+        )}
         {error && <div className="form-alert" role="alert">{error}</div>}
 
         <FormField label="Email" name="email" type="email" autoComplete="email"

@@ -17,7 +17,7 @@ export default function Navbar() {
 
   const manejarLogout = async () => {
     await dispatch(logoutThunk())
-    navigate('/')
+    navigate(RUTAS.LOGIN, { replace: true })
   }
 
   return (

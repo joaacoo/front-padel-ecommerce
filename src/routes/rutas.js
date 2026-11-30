@@ -31,4 +31,4 @@ export const rutaEditarProducto = (id) => `/admin/productos/${id}/editar`
  * dejan pasar a todos, así cada uno puede ver y probar su pantalla.
  * Cuando el Login guarde 'token' y 'rol' en localStorage, se cambia a true.
  */
-export const PROTEGER_RUTAS = false
+export const PROTEGER_RUTAS = true
