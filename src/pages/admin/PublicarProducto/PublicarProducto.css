@@ -1,0 +1,102 @@
+.publicar-producto {
+  padding-block: var(--espacio-7);
+  min-height: 65vh;
+}
+
+.publicar-producto__encabezado {
+  margin-bottom: var(--espacio-6);
+}
+
+.publicar-producto__etiqueta {
+  display: inline-block;
+  padding: var(--espacio-1) var(--espacio-2);
+  margin-bottom: var(--espacio-3);
+  font-weight: 700;
+  text-transform: uppercase;
+  color: var(--azul);
+  background: var(--azul-suave);
+}
+
+/* Dos columnas: campos a la izquierda, vista previa a la derecha */
+.publicar-producto__formulario {
+  display: grid;
+  grid-template-columns: minmax(0, 2fr) minmax(0, 1fr);
+  gap: var(--espacio-6);
+  padding: var(--espacio-6);
+  border: 1px solid var(--linea);
+  background: var(--blanco);
+}
+
+.publicar-producto__campos {
+  display: flex;
+  flex-direction: column;
+  gap: var(--espacio-5);
+}
+
+.publicar-producto__fila {
+  display: grid;
+  grid-template-columns: 1fr 1fr;
+  gap: var(--espacio-4);
+}
+
+.publicar-producto .campo [aria-invalid='true'] {
+  border-color: var(--peligro);
+}
+
+.publicar-producto__error {
+  font-size: 14px;
+  color: var(--peligro);
+}
+
+.publicar-producto__vista-previa {
+  display: flex;
+  flex-direction: column;
+  gap: var(--espacio-1);
+}
+
+.publicar-producto__vista-previa-titulo {
+  font-size: 14px;
+  font-weight: 600;
+}
+
+.publicar-producto__imagen {
+  aspect-ratio: 1;
+  display: grid;
+  place-items: center;
+  background: var(--fondo);
+  color: var(--gris-texto);
+  overflow: hidden;
+}
+
+.publicar-producto__imagen img {
+  width: 100%;
+  height: 100%;
+  object-fit: contain;
+}
+
+/* El pie ocupa las dos columnas */
+.publicar-producto__pie {
+  grid-column: 1 / -1;
+  border-top: 1px solid var(--linea);
+  padding-top: var(--espacio-5);
+}
+
+.publicar-producto__acciones {
+  display: flex;
+  justify-content: flex-end;
+  gap: var(--espacio-3);
+}
+
+@media (max-width: 600px) {
+  .publicar-producto {
+    padding-block: var(--espacio-5);
+    padding-inline: var(--espacio-4);
+  }
+  .publicar-producto__formulario {
+    grid-template-columns: 1fr;
+    padding: var(--espacio-4);
+  }
+  .publicar-producto__fila { grid-template-columns: 1fr; }
+  .publicar-producto__vista-previa { max-width: 240px; }
+  .publicar-producto__acciones { flex-direction: column-reverse; }
+}

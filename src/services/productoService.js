@@ -51,3 +51,11 @@ export const obtenerProductoPorId = async (id) => {
     ruta: `/api/productos/${id}`
   })
 }
+
+// Crea un producto nuevo (solo ADMIN). El backend lo asocia al admin de la sesión.
+export const crearProducto = (datos) =>
+  pedir({ mock: 'vacio.json', ruta: '/api/productos', metodo: 'POST', cuerpo: datos })
+
+// Modifica un producto existente del admin (solo ADMIN).
+export const actualizarProducto = (id, datos) =>
+  pedir({ mock: 'vacio.json', ruta: `/api/productos/${id}`, metodo: 'PUT', cuerpo: datos })
