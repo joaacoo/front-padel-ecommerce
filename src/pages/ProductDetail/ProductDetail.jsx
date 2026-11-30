@@ -4,7 +4,7 @@ import { Link, useParams } from 'react-router-dom'
 import { useDispatch, useSelector } from 'react-redux'
 import { obtenerProductoPorId } from '../../services/productoService'
 import { obtenerResenasPorProducto } from '../../services/resenaService'
-import { agregarItemThunk } from '../../store/slices/carritoSlice'
+import { agregarItemThunk, limpiarEstadoAgregar } from '../../store/slices/carritoSlice'
 import { tieneStockDisponible } from '../../utils/carrito'
 import { RUTAS } from '../../routes/rutas'
 import { formatearPrecio } from '../../utils/formato'
@@ -19,22 +19,8 @@ export default function ProductDetail() {
   const dispatch = useDispatch()
   const usuario = useSelector((state) => state.auth.usuario)
   const itemsCarrito = useSelector((state) => state.carrito.items)
-  const cargandoCarrito = useSelector((state) => state.carrito.cargando)
-  const errorCarrito = useSelector((state) => state.carrito.error)
-  const [agregando, setAgregando] = useState(false)
-
-  useEffect(() => {
-    if (agregando && !cargandoCarrito && producto) {
-      if (errorCarrito) {
-        setMensaje(errorCarrito)
-      } else {
-        setMensaje(
-          `Agregaste ${cantidad} unidad(es) de ${producto.nombre} al carrito.`
-        )
-      }
-      setAgregando(false)
-    }
-  }, [agregando, cargandoCarrito, errorCarrito, producto, cantidad])
+  const agregado = useSelector((state) => state.carrito.agregado)
+  const errorAgregar = useSelector((state) => state.carrito.errorAgregar)
   const [producto, setProducto] = useState(null)
   const [cantidad, setCantidad] = useState(1)
   const [cargando, setCargando] = useState(true)
@@ -134,7 +120,6 @@ export default function ProductDetail() {
       return
     }
 
-    setAgregando(true)
     dispatch(
       agregarItemThunk({
         usuarioId: usuario?.id,
@@ -143,6 +128,18 @@ export default function ProductDetail() {
       })
     )
   }
+
+  useEffect(() => {
+    if (agregado && producto) {
+      setMensaje(
+        `Agregaste ${cantidad} unidad(es) de ${producto.nombre} al carrito.`
+      )
+      dispatch(limpiarEstadoAgregar())
+    } else if (errorAgregar) {
+      setMensaje(errorAgregar)
+      dispatch(limpiarEstadoAgregar())
+    }
+  }, [agregado, errorAgregar, producto, cantidad, dispatch])
 
   return (
     <main className="detalle contenedor">

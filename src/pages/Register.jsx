@@ -2,7 +2,7 @@ import { useEffect, useState } from 'react'
 import { Link, useNavigate } from 'react-router-dom'
 import { useDispatch, useSelector } from 'react-redux'
 import FormField from '../components/FormField'
-import { limpiarErrorAuth, registerThunk } from '../store/slices/authSlice'
+import { limpiarErrorAuth, limpiarRegistroExitoso, registerThunk } from '../store/slices/authSlice'
 import { validarRegistro } from '../utils/validaciones'
 
 const INICIAL = {
@@ -13,20 +13,20 @@ const INICIAL = {
 export default function Register() {
   const dispatch = useDispatch()
   const navigate = useNavigate()
-  const { cargando, error } = useSelector((state) => state.auth)
+  const { cargando, error, registroExitoso } = useSelector((state) => state.auth)
   const [form, setForm] = useState(INICIAL)
   const [errores, setErrores] = useState({})
-  const [enviado, setEnviado] = useState(false)
 
   useEffect(() => {
     dispatch(limpiarErrorAuth())
+    dispatch(limpiarRegistroExitoso())
   }, [dispatch])
 
   useEffect(() => {
-    if (enviado && !cargando && !error) {
+    if (registroExitoso) {
       navigate('/login', { replace: true, state: { registrado: true, email: form.email } })
     }
-  }, [enviado, cargando, error, navigate, form.email])
+  }, [registroExitoso, navigate, form.email])
 
   const handleChange = (e) => setForm({ ...form, [e.target.name]: e.target.value })
 
@@ -39,7 +39,6 @@ export default function Register() {
     // confirmarPassword es solo del front: no forma parte de RegistroUsuarioRequest
     // eslint-disable-next-line no-unused-vars
     const { confirmarPassword, ...datos } = form
-    setEnviado(true)
     dispatch(registerThunk(datos))
   }
 

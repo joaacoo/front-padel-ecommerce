@@ -6,7 +6,10 @@ import { normalizarItem } from '../../utils/carrito'
 const initialState = {
   items: [],
   cargando: false,
-  error: null
+  error: null,
+  agregando: false, // Bandera
+  agregado: false,
+  errorAgregar: null
 }
 
 
@@ -113,6 +116,14 @@ const carritoSlice = createSlice({
       state.items = []
       state.error = null
       state.cargando = false
+      state.agregando = false
+      state.agregado = false
+      state.errorAgregar = null
+    },
+    limpiarEstadoAgregar: (state) => {
+      state.agregando = false
+      state.agregado = false
+      state.errorAgregar = null
     }
   },
   extraReducers: (builder) => {
@@ -133,9 +144,14 @@ const carritoSlice = createSlice({
       .addCase(agregarItemThunk.pending, (state) => {
         state.cargando = true
         state.error = null
+        state.agregando = true
+        state.agregado = false
+        state.errorAgregar = null
       })
       .addCase(agregarItemThunk.fulfilled, (state, action) => {
         state.cargando = false
+        state.agregando = false
+        state.agregado = true
         const { producto, cantidad, itemCreado } = action.payload
         const existente = state.items.find(
           (item) => item.productoId === producto.id
@@ -163,6 +179,9 @@ const carritoSlice = createSlice({
       .addCase(agregarItemThunk.rejected, (state, action) => {
         state.cargando = false
         state.error = action.payload
+        state.agregando = false
+        state.agregado = false
+        state.errorAgregar = action.payload
       })
 
       .addCase(modificarCantidadThunk.pending, (state) => {
@@ -213,5 +232,5 @@ const carritoSlice = createSlice({
 })
 
 
-export const { limpiarEstadoCarrito } = carritoSlice.actions
+export const { limpiarEstadoCarrito, limpiarEstadoAgregar } = carritoSlice.actions
 export default carritoSlice.reducer

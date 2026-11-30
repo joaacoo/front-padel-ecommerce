@@ -2,7 +2,7 @@ import { useState, useEffect, useMemo } from 'react'
 import { useSearchParams } from 'react-router-dom'
 import { useDispatch, useSelector } from 'react-redux'
 import { obtenerProductos, obtenerCategorias } from '../../services/productoService'
-import { agregarItemThunk } from '../../store/slices/carritoSlice'
+import { agregarItemThunk, limpiarEstadoAgregar } from '../../store/slices/carritoSlice'
 import { tieneStockDisponible } from '../../utils/carrito'
 import ProductCard from '../../components/producto/ProductCard'
 import { Cargando, MensajeError, MensajeVacio } from '../../components/ui/Estado'
@@ -33,18 +33,17 @@ export default function ProductList() {
   const dispatch = useDispatch()
   const usuario = useSelector((state) => state.auth.usuario)
   const itemsCarrito = useSelector((state) => state.carrito.items)
-  const cargandoCarrito = useSelector((state) => state.carrito.cargando)
-  const errorCarrito = useSelector((state) => state.carrito.error)
-  const [intentoAgregar, setIntentoAgregar] = useState(false)
+  const agregado = useSelector((state) => state.carrito.agregado)
+  const errorAgregar = useSelector((state) => state.carrito.errorAgregar)
 
   useEffect(() => {
-    if (intentoAgregar && !cargandoCarrito) {
-      if (errorCarrito) {
-        alert(errorCarrito)
-      }
-      setIntentoAgregar(false)
+    if (errorAgregar) {
+      alert(errorAgregar)
+      dispatch(limpiarEstadoAgregar())
+    } else if (agregado) {
+      dispatch(limpiarEstadoAgregar())
     }
-  }, [intentoAgregar, cargandoCarrito, errorCarrito])
+  }, [agregado, errorAgregar, dispatch])
   const [searchParams, setSearchParams] = useSearchParams()
   const busqueda = searchParams.get('q') || ''
   const categoriaSeleccionada = searchParams.get('categoria') || 'Todas'
@@ -128,7 +127,6 @@ export default function ProductList() {
       return
     }
 
-    setIntentoAgregar(true)
     dispatch(
       agregarItemThunk({
         usuarioId: usuario?.id,

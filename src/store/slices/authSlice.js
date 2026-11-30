@@ -7,6 +7,7 @@ const initialState = {
   estaAutenticado: false,
   cargando: false,
   error: null,
+  registroExitoso: false,
   sesionVerificada: false,
   sessionEpoch: 0,
 }
@@ -67,6 +68,9 @@ const authSlice = createSlice({
     limpiarErrorAuth: (state) => {
       state.error = null
     },
+    limpiarRegistroExitoso: (state) => {
+      state.registroExitoso = false
+    },
     sesionExpirada: (state) => {
       state.usuario = null
       state.estaAutenticado = false
@@ -95,13 +99,16 @@ const authSlice = createSlice({
       .addCase(registerThunk.pending, (state) => {
         state.cargando = true
         state.error = null
+        state.registroExitoso = false
       })
       .addCase(registerThunk.fulfilled, (state) => {
         state.cargando = false
+        state.registroExitoso = true
       })
       .addCase(registerThunk.rejected, (state, action) => {
         state.cargando = false
         state.error = action.payload
+        state.registroExitoso = false
       })
 
       .addCase(verificarSesionThunk.pending, (state) => {
@@ -140,5 +147,5 @@ const authSlice = createSlice({
   },
 })
 
-export const { limpiarErrorAuth, sesionExpirada } = authSlice.actions
+export const { limpiarErrorAuth, limpiarRegistroExitoso, sesionExpirada } = authSlice.actions
 export default authSlice.reducer
