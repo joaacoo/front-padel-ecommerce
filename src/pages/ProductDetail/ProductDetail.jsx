@@ -19,6 +19,7 @@ export default function ProductDetail() {
   const dispatch = useDispatch()
   const usuario = useSelector((state) => state.auth.usuario)
   const itemsCarrito = useSelector((state) => state.carrito.items)
+  const agregando = useSelector((state) => state.carrito.agregando)
   const agregado = useSelector((state) => state.carrito.agregado)
   const errorAgregar = useSelector((state) => state.carrito.errorAgregar)
   const [producto, setProducto] = useState(null)
@@ -77,6 +78,18 @@ export default function ProductDetail() {
     }
   }, [id])
 
+  useEffect(() => {
+    if (agregado && producto) {
+      setMensaje(
+        `Agregaste ${cantidad} unidad(es) de ${producto.nombre} al carrito.`
+      )
+      dispatch(limpiarEstadoAgregar())
+    } else if (errorAgregar) {
+      setMensaje(errorAgregar)
+      dispatch(limpiarEstadoAgregar())
+    }
+  }, [agregado, errorAgregar, producto, cantidad, dispatch])
+
   // Agrega la reseña recién creada al principio de la lista, sin recargar
   const agregarResena = (nueva) => {
     setResenas((actuales) => [nueva, ...actuales])
@@ -115,6 +128,8 @@ export default function ProductDetail() {
   }
 
   const agregarAlCarrito = () => {
+    if (agregando) return
+
     if (!tieneStockDisponible(itemsCarrito, producto, cantidad)) {
       setMensaje('No hay stock suficiente para agregar esa cantidad.')
       return
@@ -128,18 +143,6 @@ export default function ProductDetail() {
       })
     )
   }
-
-  useEffect(() => {
-    if (agregado && producto) {
-      setMensaje(
-        `Agregaste ${cantidad} unidad(es) de ${producto.nombre} al carrito.`
-      )
-      dispatch(limpiarEstadoAgregar())
-    } else if (errorAgregar) {
-      setMensaje(errorAgregar)
-      dispatch(limpiarEstadoAgregar())
-    }
-  }, [agregado, errorAgregar, producto, cantidad, dispatch])
 
   return (
     <main className="detalle contenedor">

@@ -33,6 +33,7 @@ export default function ProductList() {
   const dispatch = useDispatch()
   const usuario = useSelector((state) => state.auth.usuario)
   const itemsCarrito = useSelector((state) => state.carrito.items)
+  const agregando = useSelector((state) => state.carrito.agregando)
   const agregado = useSelector((state) => state.carrito.agregado)
   const errorAgregar = useSelector((state) => state.carrito.errorAgregar)
 
@@ -122,6 +123,8 @@ export default function ProductList() {
   }, [productos, busqueda, categoriaSeleccionada, soloStock, orden])
 
   const manejarAgregarAlCarrito = (producto) => {
+    if (agregando) return
+
     if (!tieneStockDisponible(itemsCarrito, producto, 1)) {
       alert('No hay stock suficiente para agregar este producto.')
       return
