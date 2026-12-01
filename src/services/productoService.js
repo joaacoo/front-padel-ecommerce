@@ -1,4 +1,4 @@
-import { pedir, USAR_MOCKS } from './api'
+import { API_URL, pedir, USAR_MOCKS } from './api'
 
 /**
  * Servicio de productos (Persona 2).
@@ -59,3 +59,26 @@ export const crearProducto = (datos) =>
 // Modifica un producto existente del admin (solo ADMIN).
 export const actualizarProducto = (id, datos) =>
   pedir({ mock: 'vacio.json', ruta: `/api/productos/${id}`, metodo: 'PUT', cuerpo: datos })
+
+// Sube una imagen al servidor (solo ADMIN) y devuelve su URL pública.
+export const subirImagen = async (archivo) => {
+  if (USAR_MOCKS) {
+    return URL.createObjectURL(archivo)
+  }
+
+  const formData = new FormData()
+  formData.append('archivo', archivo)
+
+  const respuesta = await fetch(`${API_URL}/api/imagenes`, {
+    method: 'POST',
+    credentials: 'include',
+    body: formData,
+  })
+
+  const datos = await respuesta.json().catch(() => ({}))
+  if (!respuesta.ok) {
+    throw new Error(datos.error || 'No se pudo subir la imagen.')
+  }
+
+  return datos.imagenUrl
+}

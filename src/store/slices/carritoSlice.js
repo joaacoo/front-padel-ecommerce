@@ -31,17 +31,6 @@ export const obtenerCarritoThunk = createAsyncThunk(
         error.message || 'Error al obtener el carrito'
       )
     }
-  },
-  {
-    condition: (usuarioId, { getState }) => {
-      const { auth, carrito } = getState()
-
-      return (
-        auth.estaAutenticado &&
-        auth.usuario?.id === usuarioId &&
-        !carrito.cargando
-      )
-    }
   }
 )
 

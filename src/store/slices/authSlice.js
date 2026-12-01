@@ -45,13 +45,6 @@ export const verificarSesionThunk = createAsyncThunk(
     } catch (error) {
       return rejectWithValue(error.message || 'Sesión no válida')
     }
-  },
-  {
-    condition: (_, { getState }) => {
-      const { cargando, sesionVerificada } = getState().auth
-
-      return !cargando && !sesionVerificada
-    }
   }
 )
 

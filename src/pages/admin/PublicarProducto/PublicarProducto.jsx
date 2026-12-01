@@ -8,6 +8,7 @@ import {
   crearProducto,
   obtenerCategorias,
   obtenerProductoPorId,
+  subirImagen,
 } from '../../../services/productoService'
 import './PublicarProducto.css'
 
@@ -54,6 +55,8 @@ export default function PublicarProducto() {
   const navigate = useNavigate()
 
   const [datos, setDatos] = useState(FORMULARIO_VACIO)
+  const [archivoImagen, setArchivoImagen] = useState(null)
+  const [vistaPrevia, setVistaPrevia] = useState('')
   const [categorias, setCategorias] = useState([])
   const [errores, setErrores] = useState({})
   const [cargando, setCargando] = useState(true)
@@ -83,8 +86,10 @@ export default function PublicarProducto() {
             categoria: producto.categoria ?? '',
             imagenUrl: producto.imagenUrl ?? '',
           })
+          setVistaPrevia(producto.imagenUrl ?? '')
         } else {
           setDatos(FORMULARIO_VACIO)
+          setVistaPrevia('')
         }
       })
       .catch((err) => {
@@ -95,32 +100,53 @@ export default function PublicarProducto() {
     return () => { montado = false }
   }, [id])
 
+  // Libera la URL temporal de vista previa cuando cambia o se desmonta el componente.
+  useEffect(() => {
+    return () => {
+      if (vistaPrevia.startsWith('blob:')) {
+        URL.revokeObjectURL(vistaPrevia)
+      }
+    }
+  }, [vistaPrevia])
+
   // Un solo manejador para todos los campos: usa el atributo "name" del input.
   const manejarCambio = (evento) => {
     const { name, value } = evento.target
     setDatos((anteriores) => ({ ...anteriores, [name]: value }))
   }
 
+  const manejarArchivo = (evento) => {
+    const archivo = evento.target.files?.[0] || null
+    setArchivoImagen(archivo)
+    setVistaPrevia(archivo ? URL.createObjectURL(archivo) : datos.imagenUrl)
+  }
+
   const manejarEnviar = async (evento) => {
     evento.preventDefault()
+    if (guardando) return
 
     const nuevosErrores = validar(datos)
     setErrores(nuevosErrores)
     if (Object.keys(nuevosErrores).length > 0) return
 
-    // Lo que espera el backend (ProductoRequest): precio y stock como números.
-    const producto = {
-      nombre: datos.nombre.trim(),
-      descripcion: datos.descripcion.trim(),
-      precio: Number(datos.precio),
-      stock: Number(datos.stock),
-      categoria: datos.categoria,
-      imagenUrl: datos.imagenUrl.trim(),
-    }
-
     setGuardando(true)
     setErrorGuardar(null)
     try {
+      let imagenUrlFinal = datos.imagenUrl.trim()
+      if (archivoImagen) {
+        imagenUrlFinal = await subirImagen(archivoImagen)
+      }
+
+      // Lo que espera el backend (ProductoRequest): precio y stock como números.
+      const producto = {
+        nombre: datos.nombre.trim(),
+        descripcion: datos.descripcion.trim(),
+        precio: Number(datos.precio),
+        stock: Number(datos.stock),
+        categoria: datos.categoria,
+        imagenUrl: imagenUrlFinal,
+      }
+
       if (esEdicion) {
         await actualizarProducto(id, producto)
       } else {
@@ -198,17 +224,17 @@ export default function PublicarProducto() {
             </div>
 
             <div className="campo">
-              <label htmlFor="imagenUrl">URL de la imagen</label>
-              <input id="imagenUrl" name="imagenUrl" type="url" placeholder="https://…"
-                value={datos.imagenUrl} onChange={manejarCambio} />
+              <label htmlFor="imagen">Imagen del producto</label>
+              <input id="imagen" name="imagen" type="file"
+                accept="image/jpeg,image/png,image/webp" onChange={manejarArchivo} />
             </div>
           </div>
 
           <div className="publicar-producto__vista-previa">
             <span className="publicar-producto__vista-previa-titulo">Vista previa</span>
             <div className="publicar-producto__imagen">
-              {datos.imagenUrl.trim() ? (
-                <img src={datos.imagenUrl.trim()} alt={datos.nombre || 'Vista previa del producto'} />
+              {vistaPrevia ? (
+                <img src={vistaPrevia} alt={datos.nombre || 'Vista previa del producto'} />
               ) : <span>Sin imagen</span>}
             </div>
           </div>

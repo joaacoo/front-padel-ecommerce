@@ -43,6 +43,12 @@
   border-color: var(--peligro);
 }
 
+.publicar-producto .campo input[type='file'] {
+  height: auto;
+  padding: var(--espacio-2);
+  line-height: 1.4;
+}
+
 .publicar-producto__error {
   font-size: 14px;
   color: var(--peligro);
