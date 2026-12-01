@@ -26,12 +26,9 @@ export default function Register() {
   useEffect(() => {
     if (registroExitoso) {
       dispatch(limpiarRegistroExitoso())
-      navigate(RUTAS.LOGIN, {
-      replace: true,
-      state: { registrado: true, email: form.email }
-    })
+      navigate(RUTAS.LOGIN, { replace: true })
     }
-  }, [registroExitoso, dispatch, navigate, form.email])
+  }, [registroExitoso, dispatch, navigate])
 
   const handleChange = (e) => setForm({ ...form, [e.target.name]: e.target.value })
 
