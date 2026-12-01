@@ -33,9 +33,10 @@ const FORMULARIO_VACIO = {
 const CATEGORIAS_BASE = ['Paletas', 'Pelotas', 'Calzado', 'Bolsos', 'Accesorios', 'Indumentaria']
 
 // Devuelve un objeto { campo: 'mensaje' } con los errores. Si está vacío, el formulario es válido.
-function validar(datos) {
+function validar(datos, archivoImagen) {
   const errores = {}
   if (datos.nombre.trim() === '') errores.nombre = 'El nombre es obligatorio.'
+  if (datos.descripcion.trim() === '') errores.descripcion = 'La descripción es obligatoria.'
 
   if (datos.precio === '') errores.precio = 'El precio es obligatorio.'
   else if (Number(datos.precio) <= 0) errores.precio = 'El precio debe ser mayor a 0.'
@@ -46,6 +47,7 @@ function validar(datos) {
   }
 
   if (datos.categoria === '') errores.categoria = 'Elegí una categoría.'
+  if (!archivoImagen && datos.imagenUrl.trim() === '') errores.imagen = 'La imagen es obligatoria.'
   return errores
 }
 
@@ -125,7 +127,7 @@ export default function PublicarProducto() {
     evento.preventDefault()
     if (guardando) return
 
-    const nuevosErrores = validar(datos)
+    const nuevosErrores = validar(datos, archivoImagen)
     setErrores(nuevosErrores)
     if (Object.keys(nuevosErrores).length > 0) return
 
@@ -190,9 +192,10 @@ export default function PublicarProducto() {
             </div>
 
             <div className="campo">
-              <label htmlFor="descripcion">Descripción</label>
+              <label htmlFor="descripcion">Descripción *</label>
               <textarea id="descripcion" name="descripcion" rows={4} value={datos.descripcion}
-                onChange={manejarCambio} />
+                onChange={manejarCambio} aria-invalid={!!errores.descripcion} />
+              {errores.descripcion && <span className="publicar-producto__error">{errores.descripcion}</span>}
             </div>
 
             <div className="publicar-producto__fila">
@@ -224,9 +227,11 @@ export default function PublicarProducto() {
             </div>
 
             <div className="campo">
-              <label htmlFor="imagen">Imagen del producto</label>
+              <label htmlFor="imagen">Imagen del producto *</label>
               <input id="imagen" name="imagen" type="file"
-                accept="image/jpeg,image/png,image/webp" onChange={manejarArchivo} />
+                accept="image/jpeg,image/png,image/webp" onChange={manejarArchivo}
+                aria-invalid={!!errores.imagen} />
+              {errores.imagen && <span className="publicar-producto__error">{errores.imagen}</span>}
             </div>
           </div>
 
