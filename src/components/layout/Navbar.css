@@ -166,3 +166,37 @@
   font-weight: 800;
   border-radius: 3px;
 }
+
+@media (max-width: 600px) {
+  .navbar__fila {
+    gap: var(--espacio-3);
+  }
+
+  .navbar__logo {
+    font-size: 24px;
+  }
+
+  .navbar__espacio {
+    display: none;
+  }
+
+  .navbar__botones-derecha {
+    width: 100%;
+    flex-wrap: wrap;
+  }
+
+  .navbar__carrito {
+    flex: 1;
+    justify-content: center;
+  }
+
+  .navbar__acciones {
+    width: 100%;
+    justify-content: space-between;
+  }
+
+  .navbar__superior .auth-status {
+    flex-wrap: wrap;
+    overflow-wrap: anywhere;
+  }
+}

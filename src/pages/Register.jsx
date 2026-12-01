@@ -4,6 +4,7 @@ import { useDispatch, useSelector } from 'react-redux'
 import FormField from '../components/FormField'
 import { limpiarErrorAuth, limpiarRegistroExitoso, registerThunk } from '../store/slices/authSlice'
 import { validarRegistro } from '../utils/validaciones'
+import { RUTAS } from '../routes/rutas'
 
 const INICIAL = {
   nombre: '', apellido: '', nombreUsuario: '', email: '',
@@ -25,7 +26,10 @@ export default function Register() {
   useEffect(() => {
     if (registroExitoso) {
       dispatch(limpiarRegistroExitoso())
-      navigate('/login', { replace: true, state: { registrado: true, email: form.email } })
+      navigate(RUTAS.LOGIN, {
+      replace: true,
+      state: { registrado: true, email: form.email }
+    })
     }
   }, [registroExitoso, dispatch, navigate, form.email])
 
@@ -78,7 +82,7 @@ export default function Register() {
         <button type="submit" className="btn btn-primary" disabled={cargando}>
           {cargando ? 'Creando cuenta…' : 'Registrarme'}
         </button>
-        <p className="auth-switch">¿Ya tenés cuenta? <Link to="/login">Iniciá sesión</Link></p>
+        <Link to={RUTAS.LOGIN}>Iniciá sesión</Link>
       </form>
     </main>
   )

@@ -5,24 +5,35 @@ import { obtenerCarritoThunk } from '../../store/slices/carritoSlice'
 import Footer from './Footer'
 import Navbar from './Navbar'
 
-// Estructura común de las pantallas internas: encabezado, contenido de la ruta (<Outlet />) y pie.
 export default function Layout() {
   const dispatch = useDispatch()
-  const usuario = useSelector((state) => state.auth.usuario)
-  const estaAutenticado = useSelector((state) => state.auth.estaAutenticado)
+
+  const usuarioId = useSelector(
+    (state) => state.auth.usuario?.id
+  )
+
+  const estaAutenticado = useSelector(
+    (state) => state.auth.estaAutenticado
+  )
+
+  const sesionVerificada = useSelector(
+    (state) => state.auth.sesionVerificada
+  )
 
   useEffect(() => {
-    if (estaAutenticado && usuario?.id) {
-      dispatch(obtenerCarritoThunk(usuario.id))
+    if (sesionVerificada && estaAutenticado && usuarioId) {
+      dispatch(obtenerCarritoThunk(usuarioId))
     }
-  }, [dispatch, estaAutenticado, usuario?.id])
+  }, [dispatch, sesionVerificada, estaAutenticado, usuarioId])
 
   return (
     <>
       <Navbar />
+
       <main>
         <Outlet />
       </main>
+
       <Footer />
     </>
   )

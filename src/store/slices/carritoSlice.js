@@ -17,14 +17,30 @@ export const obtenerCarritoThunk = createAsyncThunk(
   'carrito/obtenerCarrito',
   async (usuarioId, { getState, rejectWithValue }) => {
     const epochInicial = getState().auth.sessionEpoch
+
     try {
       const data = await carritoService.obtenerCarrito(usuarioId)
+
       if (getState().auth.sessionEpoch !== epochInicial) {
         return rejectWithValue('Sesión cambiada')
       }
+
       return Array.isArray(data) ? data : []
     } catch (error) {
-      return rejectWithValue(error.message || 'Error al obtener el carrito')
+      return rejectWithValue(
+        error.message || 'Error al obtener el carrito'
+      )
+    }
+  },
+  {
+    condition: (usuarioId, { getState }) => {
+      const { auth, carrito } = getState()
+
+      return (
+        auth.estaAutenticado &&
+        auth.usuario?.id === usuarioId &&
+        !carrito.cargando
+      )
     }
   }
 )

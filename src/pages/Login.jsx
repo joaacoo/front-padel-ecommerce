@@ -4,6 +4,7 @@ import { useDispatch, useSelector } from 'react-redux'
 import FormField from '../components/FormField'
 import { limpiarErrorAuth, loginThunk } from '../store/slices/authSlice'
 import { validarLogin } from '../utils/validaciones'
+import { RUTAS } from '../routes/rutas'
 
 export default function Login() {
   const dispatch = useDispatch()
@@ -20,7 +21,7 @@ export default function Login() {
 
   useEffect(() => {
     if (estaAutenticado) {
-      navigate('/', { replace: true })
+      navigate(RUTAS.PRODUCTOS, { replace: true })
     }
   }, [estaAutenticado, navigate])
 
@@ -52,7 +53,7 @@ export default function Login() {
         <button type="submit" className="btn btn-primary" disabled={cargando}>
           {cargando ? 'Ingresando…' : 'Ingresar'}
         </button>
-        <p className="auth-switch">¿No tenés cuenta? <Link to="/registro">Registrate</Link></p>
+        <Link to={RUTAS.REGISTRO}>Registrate</Link>
       </form>
     </main>
   )

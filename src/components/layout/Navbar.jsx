@@ -14,7 +14,7 @@ export default function Navbar() {
   const cantidadTotal = useSelector((state) =>
     state.carrito.items.reduce((total, item) => total + item.cantidad, 0)
   )
-  const esAdmin = usuario?.rol === 'ADMIN'
+  const esAdmin = estaAutenticado && usuario?.rol === 'ADMIN'
 
   useEffect(() => {
     if (errorAuth) {
