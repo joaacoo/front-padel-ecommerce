@@ -295,7 +295,9 @@ export default function ProductDetail() {
           cargando={cargandoResenas}
           error={errorResenas}
         />
-        <ResenaForm productoId={producto.id} onCreada={agregarResena} />
+        {!esAdmin && (
+          <ResenaForm productoId={producto.id} onCreada={agregarResena} />
+        )}
       </section>
     </main>
   )
