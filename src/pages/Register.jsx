@@ -51,28 +51,28 @@ export default function Register() {
         {error && <div className="form-alert" role="alert">{error}</div>}
 
         <div className="form-row">
-          <FormField label="Nombre" name="nombre" value={form.nombre} onChange={handleChange} error={errores.nombre} />
-          <FormField label="Apellido" name="apellido" value={form.apellido} onChange={handleChange} error={errores.apellido} />
+          <FormField label={<>Nombre <span className="obligatorio">*</span></>} name="nombre" value={form.nombre} onChange={handleChange} error={errores.nombre} />
+          <FormField label={<>Apellido <span className="obligatorio">*</span></>} name="apellido" value={form.apellido} onChange={handleChange} error={errores.apellido} />
         </div>
-        <FormField label="Nombre de usuario" name="nombreUsuario" value={form.nombreUsuario}
+        <FormField label={<>Nombre de usuario <span className="obligatorio">*</span></>} name="nombreUsuario" value={form.nombreUsuario}
           onChange={handleChange} error={errores.nombreUsuario} />
-        <FormField label="Email" name="email" type="email" autoComplete="email"
+        <FormField label={<>Email <span className="obligatorio">*</span></>} name="email" type="email" autoComplete="email"
           value={form.email} onChange={handleChange} error={errores.email} />
         <div className="form-row">
-          <FormField label="Contraseña" name="password" type="password" autoComplete="new-password"
+          <FormField label={<>Contraseña <span className="obligatorio">*</span></>} name="password" type="password" autoComplete="new-password"
             value={form.password} onChange={handleChange} error={errores.password} />
-          <FormField label="Repetir contraseña" name="confirmarPassword" type="password" autoComplete="new-password"
+          <FormField label={<>Repetir contraseña <span className="obligatorio">*</span></>} name="confirmarPassword" type="password" autoComplete="new-password"
             value={form.confirmarPassword} onChange={handleChange} error={errores.confirmarPassword} />
         </div>
         <div className="form-row">
-          <FormField label="Sexo" name="sexo">
+          <FormField label={<>Sexo <span className="obligatorio">*</span></>} name="sexo">
             <select id="sexo" name="sexo" value={form.sexo} onChange={handleChange}>
               <option value="M">Masculino</option>
               <option value="F">Femenino</option>
               <option value="Otro">Otro</option>
             </select>
           </FormField>
-          <FormField label="Fecha de nacimiento" name="fechaNacimiento" type="date"
+          <FormField label={<>Fecha de nacimiento <span className="obligatorio">*</span></>} name="fechaNacimiento" type="date"
             value={form.fechaNacimiento} onChange={handleChange} error={errores.fechaNacimiento} />
         </div>
 

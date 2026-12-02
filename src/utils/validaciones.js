@@ -10,7 +10,7 @@ export function validarLogin({ email, password }) {
 
 export function validarRegistro(datos) {
   const errores = {}
-  const { nombre, apellido, nombreUsuario, email, password, confirmarPassword, fechaNacimiento } = datos
+  const { nombre, apellido, nombreUsuario, email, password, confirmarPassword, sexo, fechaNacimiento } = datos
 
   if (!nombre?.trim()) errores.nombre = 'El nombre es obligatorio'
   if (!apellido?.trim()) errores.apellido = 'El apellido es obligatorio'
@@ -22,9 +22,13 @@ export function validarRegistro(datos) {
   if (!password) errores.password = 'La contraseña es obligatoria'
   else if (password.length < 6) errores.password = 'Mínimo 6 caracteres'
 
-  if (confirmarPassword !== password) errores.confirmarPassword = 'Las contraseñas no coinciden'
+  if (!confirmarPassword) errores.confirmarPassword = 'Confirmar la contraseña es obligatorio'
+  else if (confirmarPassword !== password) errores.confirmarPassword = 'Las contraseñas no coinciden'
 
-  if (fechaNacimiento && new Date(fechaNacimiento) > new Date()) {
+  if (!sexo) errores.sexo = 'El sexo es obligatorio'
+
+  if (!fechaNacimiento) errores.fechaNacimiento = 'La fecha de nacimiento es obligatoria'
+  else if (new Date(fechaNacimiento) > new Date()) {
     errores.fechaNacimiento = 'La fecha no puede ser futura'
   }
   return errores
