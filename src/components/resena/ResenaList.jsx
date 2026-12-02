@@ -1,3 +1,4 @@
+import { useSelector } from 'react-redux'
 import { Cargando, MensajeError, MensajeVacio } from '../ui/Estado'
 import './ResenaList.css'
 
@@ -13,6 +14,8 @@ function estrellas(puntuacion) {
  *  - cargando / error: estado del pedido a la API
  */
 export default function ResenaList({ resenas, cargando, error }) {
+  const esAdmin = useSelector((state) => state.auth.usuario?.rol === 'ADMIN')
+
   if (cargando) return <Cargando texto="Cargando reseñas…" />
 
   if (error) return <MensajeError mensaje={error} />
@@ -20,7 +23,7 @@ export default function ResenaList({ resenas, cargando, error }) {
   if (!resenas.length) {
     return (
       <MensajeVacio titulo="Todavía no hay reseñas">
-        <p>Sé el primero en dejar tu opinión sobre este producto.</p>
+        {!esAdmin && <p>Sé el primero en dejar tu opinión sobre este producto.</p>}
       </MensajeVacio>
     )
   }

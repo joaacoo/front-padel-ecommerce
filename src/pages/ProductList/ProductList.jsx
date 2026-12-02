@@ -203,10 +203,9 @@ export default function ProductList() {
               onChange={(e) => actualizarParametro('orden', e.target.value)}
               className="catalogo__select"
             >
-              <option value="defecto">Recomendados</option>
+              <option value="defecto">Por defecto (A-Z)</option>
               <option value="precio-asc">Precio: Menor a Mayor</option>
               <option value="precio-desc">Precio: Mayor a Menor</option>
-              <option value="nombre-asc">Nombre: A - Z</option>
             </select>
           </div>
         </div>

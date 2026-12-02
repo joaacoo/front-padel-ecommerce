@@ -185,14 +185,14 @@ export default function PublicarProducto() {
         <form className="publicar-producto__formulario" onSubmit={manejarEnviar} noValidate>
           <div className="publicar-producto__campos">
             <div className="campo">
-              <label htmlFor="nombre">Nombre *</label>
+              <label htmlFor="nombre">Nombre <span className="obligatorio">*</span></label>
               <input id="nombre" name="nombre" type="text" value={datos.nombre}
                 onChange={manejarCambio} aria-invalid={!!errores.nombre} />
               {errores.nombre && <span className="publicar-producto__error">{errores.nombre}</span>}
             </div>
 
             <div className="campo">
-              <label htmlFor="descripcion">Descripción *</label>
+              <label htmlFor="descripcion">Descripción <span className="obligatorio">*</span></label>
               <textarea id="descripcion" name="descripcion" rows={4} value={datos.descripcion}
                 onChange={manejarCambio} aria-invalid={!!errores.descripcion} />
               {errores.descripcion && <span className="publicar-producto__error">{errores.descripcion}</span>}
@@ -200,14 +200,14 @@ export default function PublicarProducto() {
 
             <div className="publicar-producto__fila">
               <div className="campo">
-                <label htmlFor="precio">Precio *</label>
+                <label htmlFor="precio">Precio <span className="obligatorio">*</span></label>
                 <input id="precio" name="precio" type="number" min="0" step="0.01" value={datos.precio}
                   onChange={manejarCambio} aria-invalid={!!errores.precio} />
                 {errores.precio && <span className="publicar-producto__error">{errores.precio}</span>}
               </div>
 
               <div className="campo">
-                <label htmlFor="stock">Stock *</label>
+                <label htmlFor="stock">Stock <span className="obligatorio">*</span></label>
                 <input id="stock" name="stock" type="number" min="0" step="1" value={datos.stock}
                   onChange={manejarCambio} aria-invalid={!!errores.stock} />
                 {errores.stock && <span className="publicar-producto__error">{errores.stock}</span>}
@@ -215,7 +215,7 @@ export default function PublicarProducto() {
             </div>
 
             <div className="campo">
-              <label htmlFor="categoria">Categoría *</label>
+              <label htmlFor="categoria">Categoría <span className="obligatorio">*</span></label>
               <select id="categoria" name="categoria" value={datos.categoria}
                 onChange={manejarCambio} aria-invalid={!!errores.categoria}>
                 <option value="">Elegí una categoría</option>
@@ -227,7 +227,7 @@ export default function PublicarProducto() {
             </div>
 
             <div className="campo">
-              <label htmlFor="imagen">Imagen del producto *</label>
+              <label htmlFor="imagen">Imagen del producto <span className="obligatorio">*</span></label>
               <input id="imagen" name="imagen" type="file"
                 accept="image/jpeg,image/png,image/webp" onChange={manejarArchivo}
                 aria-invalid={!!errores.imagen} />

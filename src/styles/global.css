@@ -112,3 +112,7 @@ img {
     min-width: 0;
   }
 }
+
+.obligatorio {
+  color: var(--peligro);
+}
