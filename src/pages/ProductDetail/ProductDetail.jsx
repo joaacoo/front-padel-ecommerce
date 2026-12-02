@@ -114,6 +114,7 @@ export default function ProductDetail() {
   }
 
   const sinStock = producto.stock <= 0
+  const esAdmin = usuario?.rol === 'ADMIN'
 
   const aumentarCantidad = () => {
     setCantidad((actual) =>
@@ -219,7 +220,8 @@ export default function ProductDetail() {
             </div>
           )}
 
-          <div className="detalle__compra">
+          {!esAdmin && (
+            <div className="detalle__compra">
 
             <label>Cantidad</label>
 
@@ -282,7 +284,8 @@ export default function ProductDetail() {
               </Link>
             )}
 
-          </div>
+            </div>
+          )}
         </div>
       </section>
 

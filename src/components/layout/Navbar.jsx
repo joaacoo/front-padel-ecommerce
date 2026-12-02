@@ -32,7 +32,7 @@ export default function Navbar() {
         <div className="contenedor navbar__fila">
           <AuthStatus />
           <nav className="navbar__acciones" aria-label="Mi cuenta">
-            <Link to={RUTAS.MIS_PEDIDOS}>Mis pedidos</Link>
+            {!esAdmin && <Link to={RUTAS.MIS_PEDIDOS}>Mis pedidos</Link>}
             {esAdmin && <Link to={RUTAS.MIS_PRODUCTOS}>Mis productos</Link>}
           </nav>
         </div>

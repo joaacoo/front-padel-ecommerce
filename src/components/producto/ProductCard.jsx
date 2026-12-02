@@ -1,4 +1,5 @@
 import { Link } from 'react-router-dom'
+import { useSelector } from 'react-redux'
 import { rutaProducto } from '../../routes/rutas'
 import { formatearPrecio } from '../../utils/formato'
 import Boton from '../ui/Boton'
@@ -6,6 +7,7 @@ import './ProductCard.css'
 
 export default function ProductCard({ producto, onAgregarAlCarrito }) {
   const { id, nombre, precio, stock, categoria, imagenUrl } = producto
+  const esAdmin = useSelector((state) => state.auth.usuario?.rol === 'ADMIN')
   const sinStock = stock <= 0
 
   return (
@@ -36,15 +38,17 @@ export default function ProductCard({ producto, onAgregarAlCarrito }) {
           </span>
         </div>
 
-        <div className="tarjeta-producto__acciones">
-          <Boton
-            variante="primario"
-            disabled={sinStock}
-            onClick={() => onAgregarAlCarrito && onAgregarAlCarrito(producto)}
-          >
-            {sinStock ? 'Sin stock' : 'Agregar al carrito'}
-          </Boton>
-        </div>
+        {!esAdmin && (
+          <div className="tarjeta-producto__acciones">
+            <Boton
+              variante="primario"
+              disabled={sinStock}
+              onClick={() => onAgregarAlCarrito && onAgregarAlCarrito(producto)}
+            >
+              {sinStock ? 'Sin stock' : 'Agregar al carrito'}
+            </Boton>
+          </div>
+        )}
       </div>
     </article>
   )
